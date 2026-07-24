@@ -1,0 +1,3 @@
+ 'use client';import Link from 'next/link';import {usePathname} from 'next/navigation';import {BarChart3,CalendarDays,Home,Library,Search,Settings} from 'lucide-react';
+const items=[['/',Home,'الرئيسية'],['/search',Search,'البحث'],['/library',Library,'مكتبتي'],['/calendar',CalendarDays,'التقويم'],['/stats',BarChart3,'الإحصائيات'],['/settings',Settings,'الإعدادات']] as const;
+export function BottomNav(){const path=usePathname();return <nav className="bottom-nav">{items.map(([href,Icon,label])=><Link key={href} href={href} className={path===href?'active':''} aria-label={label}><Icon size={21}/><span>{label}</span></Link>)}</nav>}

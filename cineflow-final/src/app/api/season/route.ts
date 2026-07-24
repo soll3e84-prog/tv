@@ -1,0 +1,1 @@
+import {NextResponse} from 'next/server';import {getSeason} from '@/lib/tmdb';export async function GET(req:Request){const u=new URL(req.url);return NextResponse.json(await getSeason(u.searchParams.get('type')??'tv',u.searchParams.get('id')??'1',Number(u.searchParams.get('season')??1)));}

@@ -1,0 +1,1 @@
+import {NextResponse} from 'next/server';import {adminDb} from '@/lib/supabase';export async function DELETE(req:Request){try{const db=adminDb();if(db)await db.from('library_entries').delete().neq('media_id','');return NextResponse.json({ok:true});}catch{return NextResponse.json({error:'Unauthorized'},{status:401})}}

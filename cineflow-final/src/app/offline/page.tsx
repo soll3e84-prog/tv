@@ -1,0 +1,1 @@
+export default function Offline(){return <div className="page narrow empty"><h1>أنت غير متصل</h1><p>يمكنك فتح الصفحات التي زرتها سابقًا، وسيتم مزامنة تغييراتك عند عودة الاتصال.</p></div>}

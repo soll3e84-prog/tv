@@ -1,0 +1,4 @@
+import type {Metadata,Viewport} from 'next';import './globals.css';import {Providers} from '@/components/providers';import {BottomNav} from '@/components/nav';
+export const metadata:Metadata={title:{default:'CineFlow',template:'%s • CineFlow'},description:'تطبيقك الشخصي لمتابعة الأفلام والمسلسلات والأنمي',applicationName:'CineFlow',appleWebApp:{capable:true,statusBarStyle:'black-translucent',title:'CineFlow'},icons:{apple:'/icons/icon-192.png'}};
+export const viewport:Viewport={themeColor:[{media:'(prefers-color-scheme: light)',color:'#f5f5f7'},{media:'(prefers-color-scheme: dark)',color:'#08080a'}],viewportFit:'cover'};
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="ar" dir="rtl" suppressHydrationWarning><body><Providers><main>{children}</main><BottomNav/></Providers></body></html>}

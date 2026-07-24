@@ -1,0 +1,1 @@
+import {NextResponse} from 'next/server';import {getDetails} from '@/lib/tmdb';export async function GET(req:Request){const u=new URL(req.url);return NextResponse.json(await getDetails(u.searchParams.get('source')??'tmdb',u.searchParams.get('type')??'movie',u.searchParams.get('id')??'1'));}

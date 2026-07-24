@@ -1,0 +1,3 @@
+import {Hero} from '@/components/hero';import {ContinueWatching} from '@/components/continue-watching';import {MediaRow} from '@/components/media-card';import {getCatalog} from '@/lib/tmdb';
+export const revalidate=900;
+export default async function Home(){const [trending,popular,top,upcoming,tv,anime]=await Promise.all(['trending','popular','top','upcoming','tv','anime'].map(getCatalog));return <div className="page home"><Hero media={trending[0]}/><ContinueWatching/><MediaRow title="الرائج" items={trending}/><MediaRow title="الأفلام الشائعة" items={popular}/><MediaRow title="الأعلى تقييمًا" items={top}/><MediaRow title="قريبًا" items={upcoming}/><MediaRow title="مسلسلات" items={tv}/><MediaRow title="أنمي" items={anime}/></div>}

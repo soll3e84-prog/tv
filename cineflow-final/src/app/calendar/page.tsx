@@ -1,0 +1,2 @@
+import {CalendarDays} from 'lucide-react';import {getCatalog} from '@/lib/tmdb';
+export default async function CalendarPage(){const upcoming=await getCatalog('upcoming');return <div className="page narrow"><h1>التقويم</h1><div className="timeline">{upcoming.slice(0,12).map((m,i)=><article key={m.id}><div className="date"><b>{i+1}</b><span>أغسطس</span></div><div><h3>{m.title}</h3><p className="muted"><CalendarDays size={15}/> موعد إصدار متوقع • {m.year}</p></div></article>)}</div></div>}
